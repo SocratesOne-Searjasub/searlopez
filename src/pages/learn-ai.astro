@@ -1,0 +1,359 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Testimonials, { type Testimonial } from "../components/Testimonials.astro";
+
+// ---------------------------------------------------------------------------
+// Config. Fill these in before sharing the page.
+// While a link is empty, its button falls back to an email to CONTACT_EMAIL.
+// ---------------------------------------------------------------------------
+const BOOKING_URL = ""; // TODO: free 15 minute intro call (Cal.com or Calendly)
+const PAY_SINGLE_URL = ""; // TODO: Stripe Payment Link, $50
+const PAY_PACK_URL = ""; // TODO: Stripe Payment Link, $150
+const CONTACT_EMAIL = "hello@searlopez.com"; // TODO: create this mailbox or swap the address
+
+// TODO: 1200 x 630 share image with the headshot and the headline. Put it in
+// /public and set the path here, for example "/learn-ai-og.jpg".
+const OG_IMAGE = "";
+
+// TODO: headshot, friendly and well lit, under 200 KB. Put it in /public and
+// set the path here, for example "/learn-ai-headshot.jpg".
+const HEADSHOT_SRC = "";
+
+// Testimonials stay off until there are at least two real quotes, used with
+// the student's permission. Never use invented quotes.
+const SHOW_TESTIMONIALS = false;
+const testimonials: Testimonial[] = [
+  // { quote: "...", firstName: "...", detail: "role or town" },
+];
+
+// ---------------------------------------------------------------------------
+// Copy
+// ---------------------------------------------------------------------------
+const PRIMARY_LABEL = "Book a free 15 minute call";
+
+const audience = [
+  { title: "Busy professionals", text: "You keep hearing that AI saves time, but every time you try it the answers feel generic." },
+  { title: "Small business owners", text: "You write the emails, the quotes, the posts and the policies yourself, and you want some of those hours back." },
+  { title: "Curious beginners", text: "You have never tried an AI assistant, or you tried one once and did not know what to type." },
+];
+
+const outcomes = [
+  "Pick the right AI tool for the job, such as Claude, ChatGPT, Gemini or Copilot",
+  "Ask clear questions and get useful answers the first time",
+  "Draft and polish emails, documents and posts in your own voice",
+  "Summarize long documents, PDFs and spreadsheets in minutes",
+  "Spot when AI is wrong and know how to double check it",
+  "Keep private information safe while you use AI",
+];
+
+const steps = [
+  { title: "Free call", text: "We talk for 15 minutes about what you do, what you expect, and what you want to learn or get done with AI. No pressure and no sales pitch." },
+  { title: "Live sessions", text: "We meet by video call and share screens, or in person if you are nearby. You drive, I guide, and we practice on your own tasks." },
+  { title: "Keep going", text: "After each session you get a one page cheat sheet with the prompts we used, so you can repeat them on your own." },
+];
+
+// Text in [BRACKETS] is a TODO and is highlighted on the page until replaced.
+const faq = [
+  { q: "Do I need any technical background?", a: "No. If you can send an email, you can do this." },
+  { q: "Which AI tool will we use?", a: "It depends on what you want to do. On the free call I will suggest the best fit, such as Claude, ChatGPT, Gemini or Copilot, and explain why." },
+  { q: "Do I need to pay for an AI tool?", a: "Not to start. Free plans work for our lessons. If you end up using one daily, I will help you decide whether a paid plan is worth it for you." },
+  { q: "Is this online or in person?", a: "Lessons are by video call by default. In person lessons are available in the [YOUR AREA] area and may include a small travel fee, which I will confirm before you book. The free intro call is by phone or video." },
+  { q: "What do I need for a lesson?", a: "A computer with a camera and microphone, an internet connection, and one or two real tasks you want help with." },
+  { q: "Is it safe to put my information into AI tools?", a: "We cover this in the first session, including what not to share and which privacy settings to check." },
+  { q: "What if I already use an AI tool?", a: "Great. We will build on what you know and fill in the gaps." },
+  { q: "What if I need to reschedule?", a: "Reschedule or cancel up to 24 hours before a session at no cost." },
+  { q: "Are you affiliated with any AI company?", a: "No. I’m an independent teacher, so my recommendations are based on what fits you." },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+const bookingHref = BOOKING_URL || mailto("Free 15 minute call");
+const singleHref = PAY_SINGLE_URL || mailto("Single session");
+const packHref = PAY_PACK_URL || mailto("Starter pack");
+
+const missing = Object.entries({ BOOKING_URL, PAY_SINGLE_URL, PAY_PACK_URL, OG_IMAGE, HEADSHOT_SRC })
+  .filter(([, v]) => !v)
+  .map(([k]) => k);
+if (missing.length) console.warn(`[learn-ai] TODO, still empty: ${missing.join(", ")}`);
+
+// Splits "text [TODO] text" so the bracketed parts can be highlighted.
+const withTodos = (text: string) => text.split(/(\[[^\]]+\])/).map((part) => ({ part, todo: part.startsWith("[") }));
+---
+<Base
+  exactTitle="Learn AI: 1 on 1 Lessons for Beginners with Sear Lopez"
+  description="Friendly, jargon free AI lessons for beginners. Learn to use tools like Claude and ChatGPT for your real work, one on one with a senior software developer."
+  ogTitle="Learn to use AI, one on one"
+  ogDescription="Beginner friendly AI lessons built around your actual work."
+  ogImage={OG_IMAGE || undefined}
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <div class="learn">
+    <!-- 1. Hero -->
+    <section class="la-hero" aria-labelledby="la-title">
+      <h1 id="la-title" class="display">Learn to use AI, one on one</h1>
+      <p class="la-lede">
+        Friendly, jargon free lessons for complete beginners. We figure out what you want to get done,
+        pick the right AI tool for it, and practice on your real work.
+      </p>
+      <a href={bookingHref} class="btn btn-filled la-btn" data-track="book_intro_call" data-track-location="hero">
+        <Icon name="calendar" /> {PRIMARY_LABEL}
+      </a>
+      <p class="la-trust">Taught live by a senior software developer. No tech background needed.</p>
+    </section>
+
+    <!-- 2. Who it is for -->
+    <section class="la-section" aria-labelledby="la-who">
+      <h2 id="la-who" class="headline">This is for you if</h2>
+      <ul class="la-cards">
+        {audience.map((a) => (
+          <li class="card">
+            <h3 class="la-card-title">{a.title}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 3. What you will learn -->
+    <section class="la-section" aria-labelledby="la-learn">
+      <h2 id="la-learn" class="headline">What you will be able to do</h2>
+      <ul class="la-checks">
+        {outcomes.map((o) => (
+          <li><Icon name="check" size={22} /> <span>{o}</span></li>
+        ))}
+      </ul>
+      <a href={bookingHref} class="btn btn-filled la-btn" data-track="book_intro_call" data-track-location="after_learn">{PRIMARY_LABEL}</a>
+    </section>
+
+    <!-- 4. How it works -->
+    <section class="la-section" aria-labelledby="la-how">
+      <h2 id="la-how" class="headline">How it works</h2>
+      <ol class="la-steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="la-step-num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="la-card-title">{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 5. Pricing -->
+    <section class="la-section" aria-labelledby="la-pricing">
+      <h2 id="la-pricing" class="headline">Simple pricing</h2>
+      <div class="la-pricing">
+        <article class="card la-price">
+          <h3 class="la-card-title">Single session</h3>
+          <p class="la-amount">$50</p>
+          <p>One 60 minute lesson on whatever you want to learn. Good for a specific question or a tune up.</p>
+          <a href={singleHref} class="btn btn-outlined la-btn la-price-btn" data-track="pay_single_session" data-track-location="pricing">Book a session</a>
+        </article>
+        <article class="card la-price la-price-featured">
+          <p class="la-popular">Most popular</p>
+          <h3 class="la-card-title">Starter pack</h3>
+          <p class="la-amount">$150</p>
+          <p>Four 60 minute lessons for the price of three.</p>
+          <ul class="la-sessions">
+            <li>Session 1: choosing your tool and the basics.</li>
+            <li>Session 2: AI for your actual work.</li>
+            <li>Session 3: going deeper on your own tasks.</li>
+            <li>Session 4: your questions and next steps.</li>
+          </ul>
+          <p>Includes cheat sheets.</p>
+          <a href={packHref} class="btn btn-filled la-btn la-price-btn" data-track="pay_starter_pack" data-track-location="pricing">Get the Starter pack</a>
+        </article>
+      </div>
+      <p class="la-note">
+        Full refund if you cancel at least 24 hours before a session. Most AI tools have a free plan,
+        which is enough to start. In person sessions may include a small travel fee, confirmed before you book.
+      </p>
+      <a href={bookingHref} class="btn btn-filled la-btn" data-track="book_intro_call" data-track-location="after_pricing">{PRIMARY_LABEL}</a>
+    </section>
+
+    <!-- 6. About -->
+    <section class="la-section" aria-labelledby="la-about">
+      <div class="la-about">
+        {HEADSHOT_SRC ? (
+          <img class="la-headshot" src={HEADSHOT_SRC} alt="Sear Lopez" width="160" height="160" loading="lazy" decoding="async" />
+        ) : (
+          <div class="la-headshot la-headshot-todo"><mark class="la-todo">[HEADSHOT]</mark></div>
+        )}
+        <div>
+          <h2 id="la-about" class="headline">Hi, I’m Sear</h2>
+          <p>
+            I’m a senior software developer with a Computer Science degree and <mark class="la-todo">[X]</mark> years
+            of building software. I use AI tools in my own work, and I have watched smart people give up on them
+            because nobody showed them how to ask. I teach the way I wish someone had taught me: slowly, with your
+            real work on the screen, and with no jargon.
+            {/* The next sentence is optional. Cut it to keep family details off the site. */}
+            {" "}I also homeschool my kids and coach youth soccer, so I have plenty of practice explaining things patiently.
+          </p>
+          {/* TODO: add any AI course certificates to this line only after you finish them. */}
+          <p class="la-creds">Senior Software Developer. B.S. Computer Science, Neumont College.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Testimonials, hidden until SHOW_TESTIMONIALS is on and there are two real quotes -->
+    {SHOW_TESTIMONIALS && testimonials.length >= 2 && <Testimonials items={testimonials} />}
+
+    <!-- 8. FAQ -->
+    <section class="la-section" aria-labelledby="la-faq">
+      <h2 id="la-faq" class="headline">Questions</h2>
+      <div class="la-faq">
+        {faq.map((f) => (
+          <details>
+            <summary><span>{f.q}</span><Icon name="arrow-down" size={20} /></summary>
+            <p>{withTodos(f.a).map(({ part, todo }) => (todo ? <mark class="la-todo">{part}</mark> : part))}</p>
+          </details>
+        ))}
+      </div>
+      <a href={bookingHref} class="btn btn-filled la-btn" data-track="book_intro_call" data-track-location="after_faq">{PRIMARY_LABEL}</a>
+    </section>
+
+    <!-- 9. Final call to action -->
+    <section class="la-section" aria-labelledby="la-final">
+      <div class="la-final">
+        <h2 id="la-final" class="headline">Not sure where to start? Start with a conversation.</h2>
+        <p>
+          Book a free 15 minute call and tell me what you would like AI to help with.
+          If lessons are not the right fit, I will tell you.
+        </p>
+        <a href={bookingHref} class="btn btn-filled la-btn" data-track="book_intro_call" data-track-location="final_cta">
+          <Icon name="calendar" /> {PRIMARY_LABEL}
+        </a>
+        <p class="la-email">
+          Prefer email? Write to{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} data-track="email_click" data-track-location="final_cta">{CONTACT_EMAIL}</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. Footer note -->
+    <section class="la-section la-legal" aria-label="Disclaimer and refund policy">
+      <p>
+        Independent training by Sear Lopez. Not affiliated with or endorsed by any AI company.
+        Product names belong to their owners. Refunds: full refund up to 24 hours before a session.
+        Unused paid Starter pack sessions are refundable within 30 days of purchase.
+        The free fourth session has no cash value.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Report booking and payment button clicks to whichever analytics tool is
+  // installed on the site. Each call is skipped when that tool is not loaded.
+  document.addEventListener("click", (event) => {
+    const el = (event.target as Element | null)?.closest<HTMLElement>("[data-track]");
+    if (!el) return;
+    const name = el.dataset.track!;
+    const props = { location: el.dataset.trackLocation ?? "", page: "/learn-ai" };
+    const w = window as any;
+    (w.dataLayer ??= []).push({ event: name, ...props });
+    w.gtag?.("event", name, props);
+    w.plausible?.(name, { props });
+    w.umami?.track?.(name, props);
+  });
+</script>
+
+<style>
+  /* Everything on this page is at least 17px, for readers who are not on a
+     developer portfolio by choice. */
+  .learn {
+    width: 100%; max-width: calc(720px + 2 * var(--gutter)); margin-inline: auto;
+    padding-inline: var(--gutter); padding-bottom: 24px;
+    font-size: 1.0625rem; line-height: 1.6;
+  }
+  .la-hero { padding-top: clamp(20px, 5vw, 64px); }
+  .la-lede { margin: 12px 0 20px; font-size: 1.125rem; }
+  .la-trust { margin-top: 12px; color: var(--on-surface-variant); }
+
+  .la-section { padding-top: clamp(48px, 7vw, 72px); }
+  .la-section > .headline { margin-bottom: 20px; }
+  .la-section > .la-btn { margin-top: 28px; }
+
+  .la-btn { min-height: 52px; font-size: 1.0625rem; white-space: normal; text-align: center; }
+  @media (max-width: 560px) { .la-btn { width: 100%; padding-inline: 16px; } }
+
+  .la-card-title { margin: 0 0 6px; font-size: 1.1875rem; line-height: 1.35; font-weight: 600; }
+
+  .la-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+  .la-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .la-checks li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+  .la-checks svg { margin-top: 3px; color: var(--primary); }
+
+  .la-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+  .la-steps li { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+  .la-step-num {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--primary-container); color: var(--on-primary-container);
+    font-size: 1.25rem; font-weight: 600;
+  }
+
+  .la-pricing { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .la-pricing { grid-template-columns: 1fr 1fr; } }
+  .la-price { display: flex; flex-direction: column; padding: 24px; }
+  .la-price-featured { background: var(--surface-container-lowest); box-shadow: inset 0 0 0 2px var(--primary), var(--shadow-2); }
+  .la-popular {
+    align-self: flex-start; margin: 0 0 12px; padding: 4px 12px; border-radius: var(--radius-full);
+    background: var(--primary); color: var(--on-primary);
+    font-size: 0.875rem; font-weight: 600; letter-spacing: 0.03em;
+  }
+  .la-amount { margin: 0 0 8px; font-size: 2.5rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+  .la-sessions { margin: 0 0 1em; display: grid; gap: 4px; }
+  .la-price-btn { margin-top: auto; width: 100%; }
+  .la-price > p:last-of-type { margin-bottom: 20px; }
+  .la-note { margin-top: 20px; color: var(--on-surface-variant); }
+
+  .la-about { display: grid; gap: 20px; }
+  @media (min-width: 640px) { .la-about { grid-template-columns: 160px 1fr; gap: 28px; align-items: start; } }
+  .la-about .headline { margin-bottom: 12px; }
+  .la-headshot { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+  .la-headshot-todo { display: grid; place-items: center; background: var(--surface-container-high); }
+  .la-creds { color: var(--on-surface-variant); font-weight: 500; }
+
+  /* Unfilled [BRACKETS] from the copy. Loud on purpose. */
+  .la-todo { background: #ffd54f; color: #1c1b00; padding: 0 4px; border-radius: var(--radius-xs); font-weight: 600; }
+
+  .la-faq { border-top: 1px solid var(--outline-variant); }
+  .la-faq details { border-bottom: 1px solid var(--outline-variant); }
+  .la-faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 56px; padding: 12px 4px; cursor: pointer; list-style: none;
+    font-weight: 600;
+  }
+  .la-faq summary::-webkit-details-marker { display: none; }
+  .la-faq summary svg { flex: none; color: var(--on-surface-variant); transition: transform var(--dur-short) var(--ease-standard); }
+  .la-faq details[open] summary svg { transform: rotate(180deg); }
+  .la-faq details > p { margin: 0; padding: 0 4px 18px; }
+
+  .la-final {
+    padding: clamp(24px, 5vw, 40px); border-radius: var(--radius-xl);
+    background: var(--primary-container); color: var(--on-primary-container);
+  }
+  .la-final .headline { margin-bottom: 12px; }
+  .la-final .la-btn { margin-top: 8px; --btn-bg: var(--on-primary-container); --btn-fg: var(--primary-container); }
+  .la-email { margin-top: 16px; }
+  .la-email a { display: inline-block; padding-block: 10px; color: inherit; font-weight: 600; }
+
+  .la-legal { color: var(--on-surface-variant); }
+</style>

@@ -8,10 +8,19 @@ import { personSchema } from "../lib/llms";
 interface Props {
   title?: string;
   description?: string;
+  /** Use this exact <title>, with no site name appended. */
+  exactTitle?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  /** Share image, as a path or absolute URL. Should be 1200 x 630. */
+  ogImage?: string;
 }
-const { title, description = site.tagline } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.title}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+const { title, description = site.tagline, exactTitle, ogTitle, ogDescription, ogImage } = Astro.props;
+const fullTitle = exactTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | ${site.title}`);
+const ogImageUrl = ogImage ? new URL(ogImage, site.url).href : undefined;
+// The build writes /page.html files, but pages are served without the extension.
+const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+const canonical = new URL(cleanPath, site.url).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -26,14 +35,18 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="theme-color" content="#f6faf8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={ogTitle ?? fullTitle} />
+    <meta property="og:description" content={ogDescription ?? description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
-    <meta name="twitter:card" content="summary" />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta property="og:image:width" content="1200" />}
+    {ogImageUrl && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={ogImageUrl ? "summary_large_image" : "summary"} />
     <meta name="author" content={site.name} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text site summary for AI assistants" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema())} />
+    <slot name="head" />
     <meta name="generator" content={Astro.generator} />
     <script is:inline>
       // Mark the page as scripted, so components can pick their enhanced layout

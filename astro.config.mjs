@@ -8,6 +8,6 @@ export default defineConfig({
   output: "static",
   trailingSlash: "never",
   build: { format: "file" },
-  redirects: { "/work": "/#work", "/work/schoollock": "/work/storegate" },
+  redirects: { "/work": "/#work", "/work/schoollock": "/work/storegate", "/coaching": "/learn-ai" },
   integrations: [sitemap()],
 });
