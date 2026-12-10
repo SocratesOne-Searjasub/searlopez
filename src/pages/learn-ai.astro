@@ -7,9 +7,9 @@ import Testimonials, { type Testimonial } from "../components/Testimonials.astro
 // Config. Fill these in before sharing the page.
 // While a link is empty, its button falls back to an email to CONTACT_EMAIL.
 // ---------------------------------------------------------------------------
-const BOOKING_URL = ""; // TODO: free 15 minute intro call (Cal.com or Calendly)
-const PAY_SINGLE_URL = ""; // TODO: Stripe Payment Link, $50
-const PAY_PACK_URL = ""; // TODO: Stripe Payment Link, $150
+const BOOKING_URL = "https://cal.com/searlopez/intro-call"; // free 15 minute intro call
+const PAY_SINGLE_URL = "https://book.stripe.com/9B628rcu30Io7nI7eGgjC00"; // Stripe Payment Link, $75
+const PAY_PACK_URL = "https://buy.stripe.com/bJeaEX1PpaiYcI2cz0gjC01"; // Stripe Payment Link, $260
 const CONTACT_EMAIL = "hello@searlopez.com";
 
 // TODO: 1200 x 630 share image with the headshot and the headline. Put it in
@@ -161,15 +161,15 @@ const withTodos = (text: string) => text.split(/(\[[^\]]+\])/).map((part) => ({ 
       <div class="la-pricing">
         <article class="card la-price">
           <h3 class="la-card-title">Single session</h3>
-          <p class="la-amount">$50</p>
+          <p class="la-amount">$75</p>
           <p>One 60 minute lesson on whatever you want to learn. Good for a specific question or a tune up.</p>
           <a href={singleHref} class="btn btn-outlined la-btn la-price-btn" data-track="pay_single_session" data-track-location="pricing">Book a session</a>
         </article>
         <article class="card la-price la-price-featured">
           <p class="la-popular">Most popular</p>
           <h3 class="la-card-title">Starter pack</h3>
-          <p class="la-amount">$150</p>
-          <p>Four 60 minute lessons for the price of three.</p>
+          <p class="la-amount">$260</p>
+          <p>Four 60 minute lessons. Save $40 compared with booking them one at a time.</p>
           <ul class="la-sessions">
             <li>Session 1: choosing your tool and the basics.</li>
             <li>Session 2: AI for your actual work.</li>
