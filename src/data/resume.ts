@@ -22,7 +22,7 @@ export const resume = {
   headline: "Senior Software Engineer",
   focus: "Full-Stack: TypeScript, React, Node.js, AWS, PostgreSQL",
   summary:
-    "Senior full-stack engineer with nearly six years shipping fintech, banking, and lending systems in production, from React and TypeScript interfaces through Node.js and Java services to PostgreSQL. Modernized FLEX, the USDA application loan officers use to review and approve farm loans, from Spring Boot to AWS Lambda and REST, and now migrating a legacy JavaServer Faces system to a REST architecture. Outside that role, founded RightOffs, a fintech side project in production, built end to end. Directs AI coding agents daily and owns features from design through production support.",
+    "I'm a senior full-stack engineer with nearly six years of experience building fintech, banking, and lending software, mostly with React, TypeScript, Node.js, Java, and PostgreSQL. Right now I'm helping move VEHCS, the USDA system vets use to certify animals for export, from legacy JavaServer Faces to REST services. Before that, I helped modernize FLEX, USDA's farm loan application, on AWS Lambda. On the side, I founded RightOffs, a bookkeeping app for self-employed people that I built and run end to end. I use AI tools like Claude Code every day to work faster, from prototyping to debugging and code review.",
   skills: [
     { group: "Languages", items: ["TypeScript", "JavaScript", "Java", "Python", "SQL"] },
     { group: "Front end", items: ["React", "Next.js", "Angular", "HTML", "CSS"] },
@@ -44,14 +44,14 @@ export const resume = {
     {
       company: "AttainX, Inc.",
       client: "USDA",
-      role: "Senior AWS Developer",
-      note: "Now Service Designer on VEHCS. Promoted from JEE Developer, Cloud Technology.",
+      role: "Senior Software Engineer",
+      note: "Previously Senior AWS Developer on FLEX, promoted from JEE Developer, Cloud Technology.",
       work: "attainx-usda",
       start: "Nov 2023",
       end: "Present",
       bullets: [
+        "Since April 2026, decomposing VEHCS, the USDA Veterinary Export Health Certification System, from legacy JavaServer Faces into a REST API architecture with independently deployable services.",
         "Modernized FLEX, the USDA Farm Loan Employee eXperience where loan officers review and approve or deny loans, migrating Java Spring Boot endpoints to AWS Lambda services and APIs behind a modern Angular front end.",
-        "Since April 2026, decomposing VEHCS, a second USDA system, from legacy JavaServer Faces into a REST API architecture with independently deployable services.",
         "Implemented JWT session token management, remediating authentication and session-handling vulnerabilities in a federal application.",
         "Built and maintained automated testing frameworks across the FLEX platform, reducing deployment errors by 20%.",
         "Promoted to Senior AWS Developer in recognition of contributions to FLEX, a mission-critical USDA application.",

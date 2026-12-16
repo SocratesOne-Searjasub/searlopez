@@ -1,11 +1,12 @@
 ---
-name: USDA loan systems at AttainX
-role: Senior AWS Developer
+name: USDA systems at AttainX
+role: Senior Software Engineer
 status: client
 statusLabel: Federal client work
-summary: Modernized FLEX, the application USDA loan officers use to review and approve farm loans, from Spring Boot to AWS Lambda and REST. Now decomposing VEHCS from legacy JavaServer Faces into independently deployable services.
+summary: Breaking VEHCS, the system veterinarians use to certify animals for export, out of legacy JavaServer Faces into independently deployable services. Before that, modernized FLEX, the USDA farm loan application, from Spring Boot to AWS Lambda and REST.
 highlights:
-  - Migrated Java Spring Boot endpoints to AWS Lambda and API Gateway behind an Angular front end
+  - Defining service boundaries, data contracts, and the migration sequence for VEHCS
+  - Migrated FLEX from Java Spring Boot endpoints to AWS Lambda and API Gateway behind an Angular front end
   - Implemented JWT session management, closing authentication vulnerabilities
   - Automated testing frameworks that cut deployment errors by 20%
 stack: [AWS Lambda, API Gateway, Java, Angular, REST, PostgreSQL, JWT, CI/CD, SAFe]
@@ -18,16 +19,20 @@ timeframe: November 2023 to present
 company: AttainX, Inc. for USDA
 facts:
   - label: "Role"
-    value: "Senior AWS Developer, now Service Designer on VEHCS"
+    value: "Senior Software Engineer on VEHCS, previously Senior AWS Developer on FLEX"
   - label: "Systems"
-    value: "FLEX and VEHCS"
+    value: "VEHCS (current) and FLEX"
   - label: "Team setting"
     value: "Federal program running SAFe"
 ---
 
 ## Context
 
-AttainX is a federal contractor, and since November 2023 I have worked on its USDA engagement. The systems involved are mission critical: they are how the department's loan officers process farm loans for real farmers on real deadlines. The details of the government's internal workflows are not mine to publish, so this page describes the engineering work at the level I can share.
+AttainX is a federal contractor, and since November 2023 I have worked on its USDA engagement. I currently work on VEHCS, which veterinarians use to certify animals for export. Before that I worked on FLEX, which loan officers use to process farm loans for real farmers on real deadlines. The details of the government's internal workflows are not mine to publish, so this page describes the engineering work at the level I can share.
+
+## VEHCS
+
+VEHCS is the Veterinary Export Health Certification System, where accredited veterinarians issue health certificates for animals leaving the country and USDA endorses them. I have been working on it since April 2026. It is built on legacy JavaServer Faces. The goal is to decompose it into a REST API architecture with independently deployable services. I define service boundaries, data contracts, and the migration sequence so that each piece can be cut over without a big-bang release.
 
 ## FLEX
 
@@ -40,10 +45,6 @@ FLEX is the Farm Loan Employee eXperience, the application loan officers use to 
 
 That work led to my promotion from JEE Developer to Senior AWS Developer.
 
-## VEHCS
-
-Since April 2026 I have been working on VEHCS, a second USDA system built on legacy JavaServer Faces. The goal is to decompose it into a REST API architecture with independently deployable services. My current title on this effort is Service Designer: I define service boundaries, data contracts, and the migration sequence so that each piece can be cut over without a big-bang release.
-
 ## How I work on a federal program
 
 - **Agile and SAFe** cadence with program increments, so architectural changes are planned against delivery commitments rather than slipped in.
@@ -52,4 +53,4 @@ Since April 2026 I have been working on VEHCS, a second USDA system built on leg
 
 ## Why it matters
 
-Modernizing a lending system that people's livelihoods depend on is different from greenfield work. You cannot pause the business, you cannot lose a record, and you cannot ship something a loan officer has to relearn under deadline pressure. Learning to make meaningful architectural change under those constraints is the most valuable experience I have, and it is the lens I bring to every system I build.
+Modernizing a federal system that people's livelihoods depend on is different from greenfield work. You cannot pause the business, you cannot lose a record, and you cannot ship something a loan officer or a veterinarian has to relearn under deadline pressure. Learning to make meaningful architectural change under those constraints is the most valuable experience I have, and it is the lens I bring to every system I build.
