@@ -30,6 +30,7 @@
   --outline: #6f7976;
   --outline-variant: #bec9c5;
   --scrim: rgb(0 0 0 / 0.32);
+  --star: #b86e00;
 
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
   --shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
@@ -87,6 +88,7 @@
     --outline: #899390;
     --outline-variant: #3f4947;
     --scrim: rgb(0 0 0 / 0.5);
+    --star: #ffc940;
   }
 }
 
@@ -117,6 +119,7 @@
   --outline: #899390;
   --outline-variant: #3f4947;
   --scrim: rgb(0 0 0 / 0.5);
+  --star: #ffc940;
 }
 
 /* ---------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import Testimonials, { type Testimonial } from "../components/Testimonials.astro";
+import Reviews from "../components/Reviews.astro";
 
 // ---------------------------------------------------------------------------
 // Config. Fill these in before sharing the page.
@@ -18,13 +18,6 @@ const OG_IMAGE = "";
 
 // Headshot: circular crop (transparent corners) in /public, shown at 160px. Keep it under 200 KB.
 const HEADSHOT_SRC = "/learn-ai-headshot.webp";
-
-// Testimonials stay off until there are at least two real quotes, used with
-// the student's permission. Never use invented quotes.
-const SHOW_TESTIMONIALS = false;
-const testimonials: Testimonial[] = [
-  // { quote: "...", firstName: "...", detail: "role or town" },
-];
 
 // ---------------------------------------------------------------------------
 // Copy
@@ -210,8 +203,8 @@ const withTodos = (text: string) => text.split(/(\[[^\]]+\])/).map((part) => ({ 
       </div>
     </section>
 
-    <!-- 7. Testimonials, hidden until SHOW_TESTIMONIALS is on and there are two real quotes -->
-    {SHOW_TESTIMONIALS && testimonials.length >= 2 && <Testimonials items={testimonials} />}
+    <!-- 7. Reviews: real ones only, each approved before it shows. Hidden while there are none. -->
+    <Reviews class="la-section" />
 
     <!-- 8. FAQ -->
     <section class="la-section" aria-labelledby="la-faq">

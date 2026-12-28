@@ -1,0 +1,113 @@
+---
+// Reviews for the /learn-ai page.
+//
+// None of these are typed in by hand. People write theirs at /review, and each
+// one is read and approved first. The approved ones are loaded when the page
+// opens, so a review shows up as soon as it is approved, with no rebuild. The
+// section stays hidden while there are none.
+interface Props {
+  class?: string;
+  [attribute: string]: unknown;
+}
+// The rest carries the page's scoped-style marker, so its section spacing applies here too.
+const { class: className, ...rest } = Astro.props;
+
+/** Where the approved reviews come from. */
+const SOURCE = "/review/published.json";
+/** How many show before the "show all" button. */
+const FIRST = 4;
+---
+<section class:list={["reviews", className]} {...rest} aria-labelledby="reviews-title" data-reviews={SOURCE} data-first={FIRST} hidden>
+  <h2 id="reviews-title" class="headline">What students say</h2>
+  <ul class="quotes"></ul>
+  <button type="button" class="btn btn-tonal more" hidden></button>
+  <p class="leave">
+    Had a lesson with me?{" "}
+    <a href="/review" data-track="leave_review" data-track-location="reviews">Leave a review</a>.
+  </p>
+  <template>
+    <li class="card quote">
+      <p class="stars" role="img"><span class="on"></span><span class="off"></span></p>
+      <blockquote></blockquote>
+      <p class="who"><span><strong class="name"></strong><span class="detail"></span></span><span class="when"></span></p>
+    </li>
+  </template>
+</section>
+
+<script>
+  interface Review {
+    name: string;
+    detail: string;
+    rating: number;
+    text: string;
+    date: string;
+  }
+
+  const isReview = (r: any): r is Review =>
+    Boolean(r) && typeof r.name === "string" && typeof r.text === "string" && r.text !== "" &&
+    Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5;
+
+  async function show(section: HTMLElement) {
+    let reviews: Review[];
+    try {
+      const res = await fetch(section.dataset.reviews!, { headers: { Accept: "application/json" } });
+      if (!res.ok) return;
+      const data = await res.json();
+      reviews = Array.isArray(data?.reviews) ? data.reviews.filter(isReview) : [];
+    } catch {
+      return; // no list, no section
+    }
+    if (!reviews.length) return;
+
+    const list = section.querySelector("ul")!;
+    const card = section.querySelector("template")!;
+    const first = Number(section.dataset.first) || reviews.length;
+
+    // Every value is set as text, never as HTML: these words were typed by other people.
+    reviews.forEach((r, i) => {
+      const li = (card.content.cloneNode(true) as DocumentFragment).querySelector("li")!;
+      li.querySelector(".stars")!.setAttribute("aria-label", `${r.rating} out of 5 stars`);
+      li.querySelector(".on")!.textContent = "★".repeat(r.rating);
+      li.querySelector(".off")!.textContent = "★".repeat(5 - r.rating);
+      li.querySelector("blockquote")!.textContent = r.text;
+      li.querySelector(".name")!.textContent = r.name;
+      li.querySelector(".detail")!.textContent = r.detail ? `, ${r.detail}` : "";
+      li.querySelector(".when")!.textContent = typeof r.date === "string" ? r.date : "";
+      li.hidden = i >= first;
+      list.append(li);
+    });
+
+    const more = section.querySelector<HTMLButtonElement>(".more")!;
+    if (reviews.length > first) {
+      more.textContent = `Show all ${reviews.length} reviews`;
+      more.hidden = false;
+      more.addEventListener("click", () => {
+        const rest = list.querySelectorAll<HTMLElement>("li[hidden]");
+        rest.forEach((li) => (li.hidden = false));
+        more.hidden = true;
+        // Keep keyboard and screen reader users where the new reviews start.
+        rest[0]?.setAttribute("tabindex", "-1");
+        rest[0]?.focus();
+      });
+    }
+    section.hidden = false;
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-reviews]").forEach(show);
+</script>
+
+<style>
+  .reviews > .headline { margin-bottom: 20px; }
+  .quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .quote { padding: 24px; }
+  .quote:focus { outline: none; }
+  .stars { margin: 0 0 12px; font-size: 1.25rem; line-height: 1; letter-spacing: 2px; color: var(--star); }
+  .stars .off { color: var(--outline-variant); }
+  blockquote { margin: 0 0 14px; font-size: 1.125rem; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+  .who { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0; color: var(--on-surface-variant); }
+  .name { color: var(--on-surface); font-weight: 600; }
+  .when { font-size: 0.9375rem; }
+  .more { margin-top: 20px; }
+  .more[hidden] { display: none; }
+  .leave { margin: 20px 0 0; color: var(--on-surface-variant); }
+</style>
